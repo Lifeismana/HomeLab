@@ -29,7 +29,6 @@ Environment=FORGEJO__SESSION__PROVIDER_CONFIG=redis://redis:6379/10?pool_size=10
 Environment=FORGEJO__SERVER__SSH_PORT=22
 Environment=FORGEJO__SERVER__SSH_LISTEN_PORT=22
 Environment=FORGEJO__SERVER__OFFLINE_MODE=false
-EnvironmentFile=/etc/secc/env/forgejo.env
 HealthCmd=["curl","-f","http://localhost:3000/api/healthz"]
 HealthStartPeriod=30s
 Image=codeberg.org/forgejo/forgejo:17-rootless
@@ -44,6 +43,9 @@ Network=net-postgres.network
 Network=net-proxy.network
 Network=net-redis.network
 PublishPort=22:22
+Secret=forgejo-db-password,type=env,target=FORGEJO__DATABASE__PASSWD
+Secret=forgejo-lfs-jwt-secret,type=env,target=FORGEJO__SERVER__LFS_JWT_SECRET
+Secret=forgejo-oauth2-jwt-secret,type=env,target=FORGEJO__OAUTH2__JWT_SECRET
 User=103:113
 Volume=/data/forgejo/config:/etc/gitea
 Volume=/data/forgejo/data:/var/lib/gitea

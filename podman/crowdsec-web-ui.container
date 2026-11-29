@@ -22,7 +22,6 @@ Environment=CONFIG_AUTH_OIDC_ADMIN_GROUPS=[crowdsec-admins]
 Environment=CONFIG_AUTH_OIDC_UNMATCHED_ROLE=deny
 Environment=CONFIG_AUTH_OIDC_END_SESSION=true
 Environment=CONFIG_AUTH_OIDC_AUTO_LOGIN=true
-EnvironmentFile=/etc/secc/env/crowdsec-web-ui.env
 Image=ghcr.io/theduffman85/crowdsec-web-ui:2026.11.12
 Label=traefik.enable=true
 Label=traefik.http.routers.crowdsec-web-ui.rule=Host(`crowdsec.internal.${MAIN_DOMAIN}`)
@@ -36,4 +35,8 @@ Label=homepage.icon=crowdsec.png
 Label=homepage.href=https://crowdsec.internal.${MAIN_DOMAIN}
 Label=homepage.description="CrowdSec Web UI"
 Network=net-proxy.network
+Secret=crowdsec-web-ui-lapi-password,type=env,target=CONFIG_INSTANCE_LAPI_AUTH_PASSWORD
+Secret=crowdsec-web-ui-oidc-client-id,type=env,target=CONFIG_AUTH_OIDC_CLIENT_ID
+Secret=crowdsec-web-ui-oidc-client-secret,type=env,target=CONFIG_AUTH_OIDC_CLIENT_SECRET
+Secret=crowdsec-web-ui-session-secret,type=env,target=CONFIG_AUTH_SESSION_SECRET
 Volume=/data/crowdsec-web-ui:/app/data

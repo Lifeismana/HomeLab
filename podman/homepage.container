@@ -11,12 +11,14 @@ Environment=HOMEPAGE_AUTH_ENABLED=true
 Environment=HOMEPAGE_OIDC_ISSUER=https://authentik.${MAIN_DOMAIN}/application/o/homepage/
 Environment=HOMEPAGE_OIDC_NAME=Authentik
 Environment=HOMEPAGE_OIDC_AUTO_LOGIN=true
-EnvironmentFile=/etc/secc/env/homepage.env
 Image=ghcr.io/gethomepage/homepage:v2.8
 Label=traefik.enable=true
 Label=traefik.http.routers.homepage.rule=Host(`home.${MAIN_DOMAIN}`)
 Label=traefik.http.routers.homepage.entrypoints=websecure
 Label=traefik.http.routers.homepage.middlewares=crowdsec
 Network=net-proxy.network
+Secret=homepage-auth-secret,type=env,target=HOMEPAGE_AUTH_SECRET
+Secret=homepage-oidc-client-id,type=env,target=HOMEPAGE_OIDC_CLIENT_ID
+Secret=homepage-oidc-client-secret,type=env,target=HOMEPAGE_OIDC_CLIENT_SECRET
 Volume=/data/homepage:/app/config
 Volume=/var/run/podman/podman.sock:/var/run/docker.sock:ro

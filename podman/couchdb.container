@@ -1,6 +1,5 @@
 [Container]
 ContainerName=obsidian-livesync
-EnvironmentFile=/etc/secc/env/obsidian-livesync.env
 HealthCmd=curl -f http://localhost:5984/_up
 HealthStartPeriod=30s
 Image=docker.io/library/couchdb:3
@@ -16,6 +15,8 @@ Label=traefik.http.middlewares.obsidiancors.headers.accesscontrolmaxage=3600
 Label=traefik.http.middlewares.obsidiancors.headers.addvaryheader=true
 Label=traefik.http.middlewares.obsidiancors.headers.accessControlAllowCredentials=true
 Network=net-proxy.network
+Secret=couchdb-password,type=env,target=COUCHDB_PASSWORD
+Secret=couchdb-user,type=env,target=COUCHDB_USER
 UserNS=keep-id:uid=1000,gid=1000
 Volume=/data/obsidian-livesync/data:/opt/couchdb/data
 Volume=/data/obsidian-livesync/local.ini:/opt/couchdb/etc/local.ini

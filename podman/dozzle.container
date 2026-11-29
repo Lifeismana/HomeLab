@@ -13,7 +13,6 @@ Environment=DOZZLE_AUTH_OIDC_ISSUER=https://authentik.${MAIN_DOMAIN}/application
 Environment=DOZZLE_AUTH_OIDC_NAME=Authentik
 Environment=DOZZLE_AUTH_OIDC_ROLES_CLAIM=dozzle_roles
 Environment=DOZZLE_AUTH_OIDC_SCOPES=openid,profile,email,dozzle_roles
-EnvironmentFile=/etc/secc/env/dozzle.env
 HealthCmd=["/dozzle","healthcheck"]
 HealthStartPeriod=30s
 Image=docker.io/amir20/dozzle:v11
@@ -22,4 +21,6 @@ Label=traefik.http.routers.dozzle.rule=Host(`dozzle.internal.${MAIN_DOMAIN}`)
 Label=traefik.http.routers.dozzle.entrypoints=websecure
 Label=traefik.http.routers.dozzle.middlewares=tailscaleAL
 Network=net-proxy.network
+Secret=dozzle-oidc-client-id,type=env,target=DOZZLE_AUTH_OIDC_CLIENT_ID
+Secret=dozzle-oidc-client-secret,type=env,target=DOZZLE_AUTH_OIDC_CLIENT_SECRET
 Volume=/var/run/podman/podman.sock:/var/run/docker.sock

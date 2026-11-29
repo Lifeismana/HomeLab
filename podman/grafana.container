@@ -20,7 +20,6 @@ Environment=GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH="contains(entitlements[*],
 Environment=GF_RENDERING_SERVER_URL=http://localhost:8081/render
 Environment=GF_RENDERING_CALLBACK_URL=http://localhost:3000/
 Environment=GF_PLUGINS_PREINSTALL=marcusolsson-calendar-panel,victoriametrics-logs-datasource
-EnvironmentFile=/etc/secc/env/grafana.env
 Group=1000
 HealthCmd=curl -f http://localhost:3000/api/health
 HealthStartPeriod=30s
@@ -39,5 +38,8 @@ Label=homepage.widget.url=https://grafana.internal.${MAIN_DOMAIN}
 Label=homepage.widget.username=${GRAFANA_USER}
 Label=homepage.widget.password=${GRAFANA_PASSWORD}
 Network=net-proxy.network
+Secret=grafana-oauth-client-id,type=env,target=GF_AUTH_GENERIC_OAUTH_CLIENT_ID
+Secret=grafana-oauth-client-secret,type=env,target=GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
+Secret=grafana-renderer-token,type=env,target=GF_RENDERING_RENDERER_TOKEN
 User=1000
 Volume=/data/grafana:/var/lib/grafana

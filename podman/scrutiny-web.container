@@ -5,7 +5,6 @@ Requires=influxdb.container
 [Container]
 ContainerName=scrutiny-web
 Environment=SCRUTINY_WEB_INFLUXDB_HOST=influxdb
-EnvironmentFile=/etc/secc/env/scrutiny.env
 HealthCmd=["curl","-f","http://localhost:8080/api/health"]
 HealthStartPeriod=10s
 Image=ghcr.io/analogj/scrutiny:master-web
@@ -23,4 +22,5 @@ Label=homepage.widget.type=scrutiny
 Label=homepage.widget.url=https://scrutiny.internal.${MAIN_DOMAIN}
 Network=net-influxdb.network
 Network=net-proxy.network
+Secret=scrutiny-influxdb-token,type=env,target=SCRUTINY_WEB_INFLUXDB_TOKEN
 Volume=/data/scrutiny:/opt/scrutiny/config

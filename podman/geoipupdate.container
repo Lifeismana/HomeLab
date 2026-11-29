@@ -2,6 +2,7 @@
 ContainerName=geoipupdate
 Environment="GEOIPUPDATE_EDITION_IDS=GeoLite2-City GeoLite2-ASN GeoLite2-Country"
 Environment=GEOIPUPDATE_FREQUENCY=8
-EnvironmentFile=/etc/secc/env/geoipupdate.env
 Image=ghcr.io/maxmind/geoipupdate:latest
+Secret=geoipupdate-account-id,type=env,target=GEOIPUPDATE_ACCOUNT_ID
+Secret=geoipupdate-license-key,type=env,target=GEOIPUPDATE_LICENSE_KEY
 Volume=geoip.volume:/usr/share/GeoIP

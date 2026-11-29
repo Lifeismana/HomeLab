@@ -14,11 +14,12 @@ ContainerName=beszel-agent
 Environment=LISTEN=45876
 Environment=DOCKER_HOST=unix:///var/run/podman.sock
 Environment=HUB_URL=https://beszel.internal.${MAIN_DOMAIN}
-EnvironmentFile=/etc/secc/env/beszel-agent.env
 HealthCmd=["/agent","health"]
 HealthStartPeriod=5s
 Image=ghcr.io/henrygd/beszel/beszel-agent:0.21-alpine
 Network=host
+Secret=beszel-agent-key,type=env,target=KEY
+Secret=beszel-agent-token,type=env,target=TOKEN
 Volume=/.beszel:/extra-filesystems/disk1:ro
 Volume=/data/.beszel:/extra-filesystems/disk3:ro
 Volume=/data/beszel_agent:/var/lib/beszel-agent

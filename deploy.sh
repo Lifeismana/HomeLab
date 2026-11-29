@@ -5,6 +5,8 @@ shopt -s nullglob
 
 cd "$(dirname "$(realpath "$0")")"
 
+(( $# <= 1 )) || { echo "Too many arguments" >&2; exit 1; }
+
 DRY_RUN=false
 RSYNC_FLAGS=(-rci --delete --mkpath)
 case "${1:-}" in
@@ -43,7 +45,7 @@ can_start() {
 }
 
 sync_dir() {
-    rsync_out=$(rsync "${RSYNC_FLAGS[@]}" "$1" "$2")
+    rsync_out=$(rsync "${RSYNC_FLAGS[@]}" "$@")
     if $DRY_RUN && [[ -n "$rsync_out" ]]; then
         echo "$rsync_out"
     fi
@@ -115,6 +117,9 @@ ctl_if_any "Linking new systemd units" link_systemd link --no-reload
 ctl_if_any "Enabling new systemd units" enable_systemd enable --no-reload
 
 run_ctl "Reloading systemd" daemon-reload
+
+echo "Checking Podman secrets"
+./ensure-secrets.sh ${1:+"$1"}
 
 ctl_if_any "Starting new units" to_start start
 ctl_if_any "Restarting modified units" to_restart try-restart

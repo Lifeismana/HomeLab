@@ -2,5 +2,10 @@
 ContainerName=tailscale-cloudflare-dnssync
 Environment=PUID=1000
 Environment=PGID=994
-EnvironmentFile=/etc/secc/env/tailscale-cloudflare-dnssync.env
 Image=ghcr.io/lifeismana/tailscale-cloudflare-dnssync:main
+Secret=tailscale-dnssync-cf-domain,type=env,target=cf-domain
+Secret=tailscale-dnssync-cf-key,type=env,target=cf-key
+Secret=tailscale-dnssync-cf-sub,type=env,target=cf-sub
+Secret=tailscale-dnssync-ts-client-id,type=env,target=ts-client-id
+Secret=tailscale-dnssync-ts-client-secret,type=env,target=ts-client-secret
+Secret=tailscale-dnssync-ts-tailnet,type=env,target=ts-tailnet

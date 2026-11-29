@@ -8,7 +8,6 @@ Environment=AUTHENTIK_POSTGRESQL__HOST=postgres
 Environment=AUTHENTIK_POSTGRESQL__USER=authentik
 Environment=AUTHENTIK_POSTGRESQL__NAME=authentikdb
 Environment=AUTHENTIK_COOKIE_DOMAIN=${MAIN_DOMAIN}
-EnvironmentFile=/etc/secc/env/authentik.env
 Exec=server
 Image=ghcr.io/goauthentik/server:2026.8.7
 Label=traefik.enable=true
@@ -29,4 +28,6 @@ Label=homepage.widget.version=2
 Network=net-postgres.network
 Network=net-prometheus.network
 Network=net-proxy.network
+Secret=authentik-postgresql-password,type=env,target=AUTHENTIK_POSTGRESQL__PASSWORD
+Secret=authentik-secret-key,type=env,target=AUTHENTIK_SECRET_KEY
 Volume=geoip.volume:/geoip

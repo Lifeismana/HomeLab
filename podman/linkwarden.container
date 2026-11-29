@@ -18,7 +18,6 @@ Environment=SPACES_FORCE_PATH_STYLE=true
 Environment=NEXT_PUBLIC_AUTHENTIK_ENABLED=true
 Environment=AUTHENTIK_ISSUER=https://authentik.${MAIN_DOMAIN}/application/o/linkwarden
 Environment=MEILI_HOST=http://meilisearch:7700
-EnvironmentFile=/etc/secc/env/linkwarden.env
 Image=ghcr.io/linkwarden/linkwarden:v2.17.0
 Label=traefik.enable=true
 Label=traefik.http.routers.linkwarden.rule=Host(`linkwarden.${MAIN_DOMAIN}`)
@@ -27,3 +26,10 @@ Label=traefik.http.services.linkwarden.loadbalancer.server.port=3000
 Network=net-meilisearch.network
 Network=net-postgres.network
 Network=net-proxy.network
+Secret=linkwarden-database-url,type=env,target=DATABASE_URL
+Secret=linkwarden-nextauth-secret,type=env,target=NEXTAUTH_SECRET
+Secret=linkwarden-oidc-client-id,type=env,target=AUTHENTIK_CLIENT_ID
+Secret=linkwarden-oidc-client-secret,type=env,target=AUTHENTIK_CLIENT_SECRET
+Secret=linkwarden-s3-key,type=env,target=SPACES_KEY
+Secret=linkwarden-s3-secret,type=env,target=SPACES_SECRET
+Secret=meilisearch-master-key,type=env,target=MEILI_MASTER_KEY

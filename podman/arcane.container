@@ -17,7 +17,6 @@ Environment=ARCANE_OIDC_ROLE_MAPPING=[{"claimValue":"arcane-admins","roleId":"ro
 Environment=PUID=0
 Environment=PGID=0
 Environment=ARCANE_TRUSTED_PROXIES=172.25.0.0/16
-EnvironmentFile=/etc/secc/env/arcane.env
 HealthCmd=["CMD", "./arcane", "health", "--timeout", "2s"]
 HealthStartPeriod=15s
 Image=ghcr.io/getarcaneapp/manager:v3.2
@@ -27,6 +26,9 @@ Label=traefik.http.routers.arcane.entrypoints=websecure
 Label=traefik.http.routers.arcane.middlewares=tailscaleAL
 Network=net-proxy.network
 PodmanArgs=--cgroupns=host
+Secret=arcane-encryption-key,type=env,target=ARCANE_ENCRYPTION_KEY
+Secret=arcane-oidc-client-id,type=env,target=ARCANE_OIDC_CLIENT_ID
+Secret=arcane-oidc-client-secret,type=env,target=ARCANE_OIDC_CLIENT_SECRET
 Volume=/data/arcane:/app/data
 Volume=/run/dbus/system_bus_socket:/run/dbus/system_bus_socket
 Volume=/var/run/podman/podman.sock:/var/run/docker.sock

@@ -5,6 +5,6 @@ Requires=grafana.container
 [Container]
 ContainerName=grafana-renderer
 Environment=ENABLE_METRICS=true
-EnvironmentFile=/etc/secc/env/grafana-renderer.env
 Image=docker.io/grafana/grafana-image-renderer:latest
 Network=grafana.container
+Secret=grafana-renderer-token,type=env,target=AUTH_TOKEN

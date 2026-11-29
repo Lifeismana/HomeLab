@@ -1,9 +1,9 @@
 [Container]
 ContainerName=postgres
-EnvironmentFile=/etc/secc/env/postgres.env
 HealthCmd=pg_isready -U postgres
 HealthStartPeriod=20s
 Image=docker.io/library/postgres:18
 Network=net-postgres.network
 Notify=healthy
+Secret=postgres-password,type=env,target=POSTGRES_PASSWORD
 Volume=/data/postgres:/var/lib/postgresql

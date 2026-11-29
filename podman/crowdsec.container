@@ -7,7 +7,6 @@ ContainerName=crowdsec
 Environment=COLLECTIONS="crowdsecurity/traefik crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules crowdsecurity/sshd"
 Environment=POSTOVERFLOWS=crowdsecurity/rdns
 Environment=CUSTOM_HOSTNAME=DockerMonster
-Environment=BOUNCER_KEY_TraefikBouncer=${CROWDSEC_LAPI_KEY}
 Environment=GID=1000
 HealthCmd=cscli lapi status
 HealthStartPeriod=15s
@@ -16,6 +15,7 @@ Network=net-prometheus.network
 Network=net-proxy.network
 Notify=healthy
 PublishPort=127.0.0.1:8080:8080
+Secret=crowdsec-lapi-key,type=env,target=BOUNCER_KEY_TraefikBouncer
 Volume=/data/crowdsec/acquis.yaml:/etc/crowdsec/acquis.yaml
 Volume=/data/crowdsec/config:/etc/crowdsec
 Volume=/data/crowdsec/db:/var/lib/crowdsec/data

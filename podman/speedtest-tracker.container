@@ -13,7 +13,6 @@ Environment=DB_HOST=postgres
 Environment=DB_DATABASE=speedtest_trackerdb
 Environment=DB_USERNAME=speedtest_tracker
 Environment=SPEEDTEST_SCHEDULE="10 */2 * * *"
-EnvironmentFile=/etc/secc/env/speedtest-tracker.env
 Image=lscr.io/linuxserver/speedtest-tracker:latest
 Label=traefik.enable=true
 Label=traefik.http.routers.speedtest-tracker.rule=Host(`speedtest-tracker.internal.${MAIN_DOMAIN}`)
@@ -29,4 +28,6 @@ Label=homepage.widget.type=speedtest
 Label=homepage.widget.url=https://speedtest-tracker.internal.${MAIN_DOMAIN}
 Network=net-postgres.network
 Network=net-proxy.network
+Secret=speedtest-tracker-app-key,type=env,target=APP_KEY
+Secret=speedtest-tracker-db-password,type=env,target=DB_PASSWORD
 Volume=/data/speedtest-tracker:/config

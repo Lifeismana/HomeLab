@@ -11,7 +11,6 @@ Environment=DATASOURCE_S3_BUCKET=zipline
 Environment=DATASOURCE_S3_ENDPOINT=https://s3.${MAIN_DOMAIN}
 Environment=DATASOURCE_S3_FORCE_PATH_STYLE=true
 Environment=DATASOURCE_S3_REGION=garage
-EnvironmentFile=/etc/secc/env/zipline.env
 Image=ghcr.io/diced/zipline:v4
 Label=traefik.enable=true
 Label=traefik.http.routers.zipline.rule=Host(`${SECONDARY_DOMAIN}`)
@@ -19,3 +18,8 @@ Label=traefik.http.routers.zipline.entrypoints=websecure
 Label=traefik.http.services.zipline.loadbalancer.server.port=3000
 Network=net-postgres.network
 Network=net-proxy.network
+Secret=zipline-core-secret,type=env,target=CORE_SECRET
+Secret=zipline-database-url,type=env,target=DATABASE_URL
+Secret=zipline-db-password,type=env,target=POSTGRESQL_PASSWORD
+Secret=zipline-s3-access-key-id,type=env,target=DATASOURCE_S3_ACCESS_KEY_ID
+Secret=zipline-s3-secret-access-key,type=env,target=DATASOURCE_S3_SECRET_ACCESS_KEY
