@@ -11,6 +11,7 @@ Label=traefik.http.routers.victorialogs.rule=Host(`victorialogs.internal.${MAIN_
 Label=traefik.http.routers.victorialogs.entrypoints=websecure
 Label=traefik.http.services.victorialogs.loadbalancer.server.port=9428
 Label=traefik.http.routers.victorialogs.middlewares=tailscaleAL
+Label=traefik.http.routers.victorialogs.tls.options=no-h2@file
 Network=net-prometheus.network
 Network=net-proxy.network
 User=1000
