@@ -9,9 +9,13 @@ Image=docker.io/victoriametrics/victoria-logs:v1.55.0
 Label=traefik.enable=true
 Label=traefik.http.routers.victorialogs.rule=Host(`victorialogs.internal.${MAIN_DOMAIN}`)
 Label=traefik.http.routers.victorialogs.entrypoints=websecure
-Label=traefik.http.services.victorialogs.loadbalancer.server.port=9428
 Label=traefik.http.routers.victorialogs.middlewares=tailscaleAL
-Label=traefik.http.routers.victorialogs.tls.options=no-h2@file
+Label=traefik.http.routers.victorialogs.service=victorialogs
+Label=traefik.http.routers.victorialogs-upload.rule=Host(`victorialogs.internal.${MAIN_DOMAIN}`)
+Label=traefik.http.routers.victorialogs-upload.entrypoints=victorialogs
+Label=traefik.http.routers.victorialogs-upload.middlewares=tailscaleAL
+Label=traefik.http.routers.victorialogs-upload.service=victorialogs
+Label=traefik.http.services.victorialogs.loadbalancer.server.port=9428
 Network=net-prometheus.network
 Network=net-proxy.network
 User=1000

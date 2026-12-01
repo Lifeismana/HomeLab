@@ -31,6 +31,12 @@ Exec=--api.dashboard=true \
   --entrypoints.websecure.http.tls.domains[0].sans=*.${MAIN_DOMAIN},*.internal.${MAIN_DOMAIN} \
   --entrypoints.websecure.http.tls.domains[1].main=${SECONDARY_DOMAIN} \
   --entrypoints.websecure.http.tls.domains[1].sans=*.${SECONDARY_DOMAIN} \
+  --entrypoints.victorialogs.address=:9428 \
+  --entrypoints.victorialogs.transport.respondingTimeouts.readTimeout=0s \
+  --entrypoints.victorialogs.http.tls.certresolver=cloudflare_main \
+  --entrypoints.victorialogs.http.tls.domains[0].main=${MAIN_DOMAIN} \
+  --entrypoints.victorialogs.http.tls.domains[0].sans=*.${MAIN_DOMAIN},*.internal.${MAIN_DOMAIN} \
+  --entrypoints.victorialogs.http.tls.options=no-h2@file \
   --certificatesResolvers.cloudflare_main.acme.email=${CLOUDFLARE_EMAIL} \
   --certificatesResolvers.cloudflare_main.acme.storage=/data/acme/acme.json \
   --certificatesResolvers.cloudflare_main.acme.dnsChallenge.provider=cloudflare \
@@ -88,4 +94,4 @@ Volume=acme.volume:/data/acme
 Volume=logs-traefik:/var/log/traefik
 
 [Service]
-Sockets=traefik-web.socket traefik-websecure.socket
+Sockets=traefik-web.socket traefik-websecure.socket traefik-victorialogs.socket

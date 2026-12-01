@@ -1,0 +1,12 @@
+[Unit]
+Description=Traefik Proxy Socket (VictoriaLogs)
+
+[Socket]
+ListenStream=9428
+FileDescriptorName=victorialogs
+Service=traefik.service
+FreeBind=true
+BindIPv6Only=both
+
+[Install]
+WantedBy=sockets.target
