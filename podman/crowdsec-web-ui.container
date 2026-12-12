@@ -22,7 +22,7 @@ Environment=CONFIG_AUTH_OIDC_ADMIN_GROUPS=[crowdsec-admins]
 Environment=CONFIG_AUTH_OIDC_UNMATCHED_ROLE=deny
 Environment=CONFIG_AUTH_OIDC_END_SESSION=true
 Environment=CONFIG_AUTH_OIDC_AUTO_LOGIN=true
-Image=ghcr.io/theduffman85/crowdsec-web-ui:2026.11.12
+Image=ghcr.io/theduffman85/crowdsec-web-ui:2026.12.5
 Label=traefik.enable=true
 Label=traefik.http.routers.crowdsec-web-ui.rule=Host(`crowdsec.internal.${MAIN_DOMAIN}`)
 Label=traefik.http.routers.crowdsec-web-ui.entrypoints=websecure
