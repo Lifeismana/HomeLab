@@ -8,6 +8,7 @@ Environment=AUTHENTIK_POSTGRESQL__HOST=postgres
 Environment=AUTHENTIK_POSTGRESQL__USER=authentik
 Environment=AUTHENTIK_POSTGRESQL__NAME=authentikdb
 Environment=AUTHENTIK_COOKIE_DOMAIN=${MAIN_DOMAIN}
+Environment=AUTHENTIK_WEB__BASE_URL=https://authentik.${MAIN_DOMAIN}
 Exec=server
 Image=ghcr.io/goauthentik/server:2026.11.0
 Label=traefik.enable=true
