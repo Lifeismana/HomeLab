@@ -21,7 +21,7 @@ Label=homepage.description=Glances
 Label=homepage.href=https://glances.internal.${MAIN_DOMAIN}
 Label=homepage.widget.type=glances
 Label=homepage.widget.url=https://glances.internal.${MAIN_DOMAIN}
-Label=homepage.widget.version=4
+Label=homepage.widget.version=5
 Label=homepage.widget.metric=info
 Network=host
 PodmanArgs=--pid host --privileged
