@@ -12,7 +12,7 @@ Environment=AUTHENTIK_POSTGRESQL__USER=authentik
 Environment=AUTHENTIK_POSTGRESQL__NAME=authentikdb
 Environment=AUTHENTIK_WEB__BASE_URL=https://authentik.${MAIN_DOMAIN}
 Exec=worker
-Image=ghcr.io/goauthentik/server:2026.11.0
+Image=ghcr.io/goauthentik/server:2026.11.1
 Network=net-postgres.network
 Network=net-proxy.network
 Network=net-redis.network
