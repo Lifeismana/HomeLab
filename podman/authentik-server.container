@@ -10,7 +10,7 @@ Environment=AUTHENTIK_POSTGRESQL__NAME=authentikdb
 Environment=AUTHENTIK_COOKIE_DOMAIN=${MAIN_DOMAIN}
 Environment=AUTHENTIK_WEB__BASE_URL=https://authentik.${MAIN_DOMAIN}
 Exec=server
-Image=ghcr.io/goauthentik/server:2026.11.0
+Image=ghcr.io/goauthentik/server:2026.11.1
 Label=traefik.enable=true
 Label=traefik.http.routers.authentik.rule="Host(`authentik.${MAIN_DOMAIN}`) || HostRegexp(`{subdomain:[a-z0-9-]+}.${MAIN_DOMAIN}`) && PathPrefix(`/outpost.goauthentik.io/`)"
 Label=traefik.http.routers.authentik.entrypoints=websecure
