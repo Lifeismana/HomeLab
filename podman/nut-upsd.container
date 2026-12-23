@@ -10,7 +10,7 @@ Environment=API_USER=upsmon
 Environment=DRIVER=usbhid-ups
 Environment=VENDORID=0463
 Environment=NAME=eaton
-Environment=DESCRIPTION="Eaton UPS"
+Environment=DESCRIPTION="Eaton Ellipse PRO"
 HealthCmd=upsc eaton@127.0.0.1 ups.status
 Image=docker.io/instantlinux/nut-upsd:2.8.5-r1
 Network=net-prometheus.network

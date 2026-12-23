@@ -1,0 +1,12 @@
+[Unit]
+Description=Monitor Eaton UPS status and power off host on critical battery
+After=nut-upsd.service
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=10
+ExecStart=/usr/bin/bash /etc/secc/systemd/scripts/ups-shutdown-check.sh
+
+[Install]
+WantedBy=multi-user.target
