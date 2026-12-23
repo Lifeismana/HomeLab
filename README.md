@@ -95,3 +95,12 @@ Penser à ajouter un mountpoint pour /data et /data_alt
 ## Pour gitea il faut ajouter l'utilisateur git
 
 `adduser --system --shell /bin/bash --gecos 'Git Version Control' --group --disabled-password --home /home/git git`
+
+## Config ups
+
+```bash
+# /etc/udev/rules.d/99-eaton-ups.rules
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0463", SYMLINK+="eaton-ups", MODE="0664", GROUP="dialout", TAG+="systemd"
+
+sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=usb
+```

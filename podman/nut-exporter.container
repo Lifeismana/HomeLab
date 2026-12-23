@@ -1,0 +1,11 @@
+[Unit]
+After=nut-upsd.container
+Requires=nut-upsd.container
+
+[Container]
+ContainerName=nut-exporter
+Environment=NUT_EXPORTER_SERVER=nut-upsd
+Environment=NUT_EXPORTER_USERNAME=upsmon
+Image=ghcr.io/druggeri/nut_exporter:3.3.0
+Network=net-prometheus.network
+Secret=nut-upsd-password,type=env,target=NUT_EXPORTER_PASSWORD

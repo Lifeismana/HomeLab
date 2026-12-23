@@ -1,0 +1,21 @@
+[Unit]
+After=dev-eaton\x2dups.device
+BindsTo=dev-eaton\x2dups.device
+Description=NUT UPS Server for Eaton
+
+[Container]
+AddDevice=/dev/eaton-ups
+ContainerName=nut-upsd
+Environment=API_USER=upsmon
+Environment=DRIVER=usbhid-ups
+Environment=VENDORID=0463
+Environment=NAME=eaton
+Environment=DESCRIPTION="Eaton UPS"
+HealthCmd=upsc eaton@127.0.0.1 ups.status
+Image=docker.io/instantlinux/nut-upsd:2.8.5-r1
+Network=net-prometheus.network
+PublishPort=127.0.0.1:3493:3493
+Secret=nut-upsd-password,type=mount
+
+[Install]
+WantedBy=dev-eaton\x2dups.device
