@@ -5,8 +5,8 @@ BindsTo=podman.socket
 [Container]
 ContainerName=glances
 Environment=TZ=Europe/Paris
-Environment=GLANCES_OPT=-w
-HealthCmd=["curl","-f","http://localhost:61208/api/4/status"]
+Environment="GLANCES_OPT=-w -B 0.0.0.0"
+HealthCmd=["curl","-f","http://localhost:61208/status"]
 HealthStartPeriod=30s
 Image=docker.io/nicolargo/glances:5.0.0-full
 Label=traefik.enable=true
