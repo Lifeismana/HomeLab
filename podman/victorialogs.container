@@ -5,7 +5,7 @@ Exec=-storageDataPath=/victoria-logs-data \
 Group=1000
 HealthCmd=["/victoria-logs-prod","-healthcheck"]
 HealthStartPeriod=10s
-Image=docker.io/victoriametrics/victoria-logs:v1.56.0
+Image=docker.io/victoriametrics/victoria-logs:v1.57.0
 Label=traefik.enable=true
 Label=traefik.http.routers.victorialogs.rule=Host(`victorialogs.internal.${MAIN_DOMAIN}`)
 Label=traefik.http.routers.victorialogs.entrypoints=websecure
