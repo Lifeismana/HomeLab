@@ -16,7 +16,7 @@ Environment=DOCKER_HOST=unix:///var/run/podman.sock
 Environment=HUB_URL=https://beszel.internal.${MAIN_DOMAIN}
 HealthCmd=["/agent","health"]
 HealthStartPeriod=5s
-Image=ghcr.io/henrygd/beszel/beszel-agent:0.21-alpine
+Image=ghcr.io/henrygd/beszel/beszel-agent:0.22-alpine
 Network=host
 Secret=beszel-agent-key,type=env,target=KEY
 Secret=beszel-agent-token,type=env,target=TOKEN
